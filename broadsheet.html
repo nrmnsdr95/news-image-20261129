@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The World in One Day — Sunday 29 November 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: #faf8f3;
+    color: #12161c;
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1024px;
+    height: 1024px;
+    padding: 9px 14px 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #faf8f3;
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 3px solid #12161c;
+    border-bottom: 1px solid #12161c;
+    padding: 3px 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+  }
+  .masthead-left { font-size: 10px; letter-spacing: 1.4px; }
+  .masthead-right { color: #3a404a; }
+
+  /* Title & Deck */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #12161c;
+    padding-bottom: 4px;
+    gap: 12px;
+  }
+  .hero-title {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .hero-deck {
+    font-size: 10.5px;
+    font-style: italic;
+    color: #2b313b;
+    line-height: 1.2;
+    text-align: right;
+  }
+
+  /* Big Numbers Strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    border-bottom: 1px solid #cfc9bc;
+    padding-bottom: 4px;
+  }
+  .stat-box {
+    background: #f3efe4;
+    border-left: 3px solid #12161c;
+    padding: 3px 6px;
+  }
+  .stat-num {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #12161c;
+  }
+  .stat-lbl {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8px;
+    color: #49505b;
+    line-height: 1.15;
+    margin-top: 1px;
+  }
+
+  /* Region Pills */
+  .regions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .r-eu { background: #1d4e89; }
+  .r-me { background: #b23a2b; }
+  .r-ea { background: #2c6e49; }
+  .r-sca { background: #8c510a; }
+  .r-sea { background: #6a3d9a; }
+  .r-na { background: #2b5c8f; }
+  .r-la { background: #0f766e; }
+  .r-af { background: #a16207; }
+  .r-oc { background: #475569; }
+
+  /* UTC Bar */
+  .utc-bar {
+    background: #12161c;
+    color: #faf8f3;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.3px;
+    padding: 3px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 2px;
+  }
+  .utc-label {
+    background: #d97706;
+    color: #12161c;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+  }
+  .utc-items {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.1px;
+  }
+
+  /* Badges */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+  }
+  .loc { color: #3a404a; text-transform: uppercase; }
+  .badge {
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-size: 7px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .b-confirmed { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .b-official { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+  .b-reported { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .b-claim { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+  /* Row 1: 3 Lead Cards */
+  .row1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .lead-card {
+    border: 1px solid #cfc9bc;
+    border-top: 3px solid #12161c;
+    background: #ffffff;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .lead-scene {
+    width: 100%;
+    height: 62px;
+    display: block;
+    border: 1px solid #e2ddd0;
+    border-radius: 2px;
+    margin-bottom: 4px;
+  }
+  .lead-sub {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #b23a2b;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+  }
+  .lead-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.13;
+    margin-bottom: 3px;
+  }
+  .lead-body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.4px;
+    line-height: 1.24;
+    color: #2b313b;
+    margin-bottom: 4px;
+  }
+  .why-box {
+    background: #f3efe4;
+    border-left: 3px solid #b23a2b;
+    padding: 3px 5px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8px;
+    line-height: 1.2;
+  }
+  .why-box strong { color: #b23a2b; }
+  .src {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 3px;
+    letter-spacing: 0.4px;
+  }
+
+  /* Row 2 & 3: 5 Illustrated Cards */
+  .row5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .mini-card {
+    border: 1px solid #d8d2c5;
+    background: #ffffff;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mini-scene {
+    width: 100%;
+    height: 38px;
+    display: block;
+    border: 1px solid #e5e0d4;
+    border-radius: 2px;
+    margin: 2px 0 3px 0;
+  }
+  .mini-title {
+    font-size: 10.2px;
+    font-weight: 700;
+    line-height: 1.14;
+    margin: 2px 0;
+  }
+  .mini-tag {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.3px;
+    font-weight: 700;
+    color: #1d4e89;
+  }
+
+  /* Row 4: Card #14 + World Map */
+  .row4 {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .card14 {
+    border: 1px solid #d8d2c5;
+    background: #ffffff;
+    padding: 6px 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .card14-scene {
+    width: 148px;
+    height: 82px;
+    flex-shrink: 0;
+    border: 1px solid #d4dec4;
+    border-radius: 2px;
+    display: block;
+  }
+  .card14-content { flex: 1; }
+  .card14-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 2px 0 3px 0;
+  }
+  .card14-body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.4px;
+    color: #2b313b;
+    line-height: 1.24;
+  }
+  .map-box {
+    border: 1px solid #94a3b8;
+    background: #dbe4eb;
+    position: relative;
+    padding: 3px 5px;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-hdr {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #1e293b;
+    margin-bottom: 2px;
+  }
+  .map-svg {
+    width: 100%;
+    height: 82px;
+    display: block;
+  }
+
+  /* Bottom 3-Column Digest */
+  .digest-wrap {
+    border-top: 2px solid #12161c;
+    padding-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .digest-hdr {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #3a404a;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+  .digest {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    flex: 1;
+  }
+  .digest-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5px;
+  }
+  .d-item {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.8px;
+    line-height: 1.15;
+    color: #1e293b;
+    border-bottom: 1px dotted #dfd9cc;
+    padding-bottom: 1.5px;
+  }
+  .d-item:last-child { border-bottom: none; }
+  .d-num {
+    font-weight: 800;
+    color: #12161c;
+  }
+  .d-loc {
+    font-weight: 700;
+    color: #1d4e89;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid #cfc9bc;
+    padding-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7px;
+  }
+  .date-check {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff5f5;
+    border: 1px solid #fca5a5;
+    padding: 2px 6px;
+    border-radius: 2px;
+    flex: 1;
+  }
+  .dc-badge {
+    background: #b91c1c;
+    color: #ffffff;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .how-sure {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .hs-lbl { font-weight: 800; color: #3a404a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="masthead-left">THE WORLD IN ONE DAY</div>
+    <div class="masthead-right">39 DATED STORIES · 9 REGIONS · 14 FIELDS · ALL FROM SUNDAY 29 NOVEMBER 2026</div>
+  </div>
+
+  <!-- Title & Deck -->
+  <div class="hero">
+    <div class="hero-title">Sunday 29 November 2026</div>
+    <div class="hero-deck">Spain votes in a snap election · Iran claims two tankers mined off Hormuz · Taiwan's final count keeps Taipei blue, doubles DPP</div>
+  </div>
+
+  <!-- 6 Big-Number Callouts -->
+  <div class="stats-strip">
+    <div class="stat-box"><div class="stat-num">38.7M</div><div class="stat-lbl">Spaniards vote today</div></div>
+    <div class="stat-box"><div class="stat-num">7,434,677</div><div class="stat-lbl">yes votes, Taiwan referendum</div></div>
+    <div class="stat-box"><div class="stat-num">11 of 22</div><div class="stat-lbl">Taiwan posts taken by KMT</div></div>
+    <div class="stat-box"><div class="stat-num">10 · 110</div><div class="stat-lbl">dead &amp; hurt in Kunar</div></div>
+    <div class="stat-box"><div class="stat-num">21</div><div class="stat-lbl">killed at Myanmar wedding</div></div>
+    <div class="stat-box"><div class="stat-num">5.0</div><div class="stat-lbl">magnitude, LA quake</div></div>
+  </div>
+
+  <!-- 9 Region Pills (sum = 39) -->
+  <div class="regions-bar">
+    <span class="pill r-eu">EUROPE 12</span>
+    <span class="pill r-me">MIDDLE EAST 7</span>
+    <span class="pill r-ea">EAST ASIA 2</span>
+    <span class="pill r-sca">S. &amp; C. ASIA 4</span>
+    <span class="pill r-sea">SE ASIA 1</span>
+    <span class="pill r-na">N. AMERICA 2</span>
+    <span class="pill r-la">LATIN AM. 7</span>
+    <span class="pill r-af">AFRICA 1</span>
+    <span class="pill r-oc">OCEANIA 3</span>
+  </div>
+
+  <!-- Dark SUNDAY IN UTC Bar -->
+  <div class="utc-bar">
+    <span class="utc-label">SUNDAY IN UTC</span>
+    <span class="utc-items">00:30 Taiwan final count in · 02:06 LA quake M5.0 · 06:00 MSF funerals · 08:00 Spain polls open · 14:00 Davis Cup final · 16:00 Qatar GP · 19:00 Spain polls close</span>
+  </div>
+
+  <!-- Row 1: 3 Lead Cards -->
+  <div class="row1">
+    <div class="lead-card">
+      <div>
+        <div class="meta-row"><span class="loc">1. MADRID · ELECTION</span><span class="badge b-reported">REPORTED</span></div>
+        <svg class="lead-scene" viewBox="0 0 300 64">
+          <rect width="300" height="64" fill="#eef4fa"/>
+          <!-- Sky & Spanish Congress facade -->
+          <rect x="0" y="50" width="300" height="14" fill="#d9cfc1"/>
+          <rect x="30" y="24" width="140" height="26" fill="#f6efe2" stroke="#5c5346" stroke-width="1"/>
+          <polygon points="24,24 100,8 176,24" fill="#c2593f" stroke="#5c5346" stroke-width="1"/>
+          <!-- Columns -->
+          <line x1="46" y1="24" x2="46" y2="50" stroke="#7c7060" stroke-width="2.5"/>
+          <line x1="66" y1="24" x2="66" y2="50" stroke="#7c7060" stroke-width="2.5"/>
+          <line x1="86" y1="24" x2="86" y2="50" stroke="#7c7060" stroke-width="2.5"/>
+          <line x1="114" y1="24" x2="114" y2="50" stroke="#7c7060" stroke-width="2.5"/>
+          <line x1="134" y1="24" x2="134" y2="50" stroke="#7c7060" stroke-width="2.5"/>
+          <line x1="154" y1="24" x2="154" y2="50" stroke="#7c7060" stroke-width="2.5"/>
+          <!-- Spanish flag accent -->
+          <rect x="94" y="13" width="12" height="2.5" fill="#c60b1e"/>
+          <rect x="94" y="15.5" width="12" height="3" fill="#ffc400"/>
+          <rect x="94" y="18.5" width="12" height="2.5" fill="#c60b1e"/>
+          <!-- Ballot box & falling ballot -->
+          <rect x="206" y="26" width="56" height="30" rx="2" fill="#ffffff" stroke="#1d4e89" stroke-width="1.5"/>
+          <rect x="218" y="30" width="32" height="3" fill="#1d4e89"/>
+          <rect x="223" y="12" width="22" height="19" fill="#fef3c7" stroke="#92400e" stroke-width="1" transform="rotate(-8 234 21)"/>
+          <path d="M229 20l4 4 7-7" fill="none" stroke="#15803d" stroke-width="1.8"/>
+          <text x="234" y="48" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" font-weight="800" fill="#1d4e89">350 SEATS</text>
+        </svg>
+        <div class="lead-sub">350 SEATS · POLLS TO 20:00</div>
+        <div class="lead-title">Spain votes in a snap election the far right may decide</div>
+        <div class="lead-body">38.7M voters head to polls in a tight contest pitting PP against PSOE and far-right Vox.</div>
+      </div>
+      <div>
+        <div class="why-box"><strong>WHY IT MATTERS:</strong> A PP–Vox win puts the far right in government for the first time since Franco</div>
+        <div class="src">EL PAÍS · REUTERS</div>
+      </div>
+    </div>
+
+    <div class="lead-card">
+      <div>
+        <div class="meta-row"><span class="loc">2. STRAIT OF HORMUZ · WAR</span><span class="badge b-claim">CLAIM</span></div>
+        <svg class="lead-scene" viewBox="0 0 300 64">
+          <rect width="300" height="64" fill="#fde6d8"/>
+          <!-- Desert cliffs & Hormuz Strait water -->
+          <path d="M0,18 L68,26 L92,38 L0,38 Z" fill="#c99e74"/>
+          <path d="M210,38 L244,24 L300,16 L300,38 Z" fill="#c99e74"/>
+          <rect x="0" y="38" width="300" height="26" fill="#2b5c8f"/>
+          <path d="M0,45 Q35,41 70,45 T140,45 T210,45 T280,45 T300,45" fill="none" stroke="#6ea8d8" stroke-width="1.2"/>
+          <!-- Tanker 1 with smoke -->
+          <path d="M52,40 L118,40 L112,48 L56,48 Z" fill="#334155"/>
+          <rect x="98" y="32" width="12" height="8" fill="#e2e8f0"/>
+          <circle cx="72" cy="36" r="5" fill="#dc2626" opacity="0.85"/>
+          <path d="M72,34 Q68,22 76,14 Q84,8 78,2" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <!-- Tanker 2 -->
+          <path d="M168,42 L226,42 L222,49 L172,49 Z" fill="#1e293b"/>
+          <rect x="208" y="35" width="10" height="7" fill="#cbd5e1"/>
+          <!-- Naval mines -->
+          <circle cx="142" cy="53" r="4" fill="#111827"/>
+          <path d="M137,53 L147,53 M142,48 L142,58 M138.5,49.5 L145.5,56.5 M145.5,49.5 L138.5,56.5" stroke="#111827" stroke-width="1.2"/>
+          <circle cx="255" cy="54" r="3.5" fill="#111827"/>
+        </svg>
+        <div class="lead-sub">TWO TANKERS — CLAIM</div>
+        <div class="lead-title">Iran says two more tankers struck mines off Hormuz</div>
+        <div class="lead-body">IRGC claims two unnamed tankers hit mines in the strait; US officials call the claim a fabrication.</div>
+      </div>
+      <div>
+        <div class="why-box"><strong>WHY IT MATTERS:</strong> The Gulf's oil route is shut by war</div>
+        <div class="src">IRGC · REUTERS</div>
+      </div>
+    </div>
+
+    <div class="lead-card">
+      <div>
+        <div class="meta-row"><span class="loc">3. TAIPEI · ELECTION</span><span class="badge b-confirmed">CONFIRMED</span></div>
+        <svg class="lead-scene" viewBox="0 0 300 64">
+          <rect width="300" height="64" fill="#e8f3ee"/>
+          <!-- Taipei 101 silhouette -->
+          <rect x="44" y="16" width="16" height="42" fill="#2c6e49"/>
+          <polygon points="52,4 48,16 56,16" fill="#1b4332"/>
+          <rect x="41" y="24" width="22" height="4" fill="#40916c"/>
+          <rect x="41" y="34" width="22" height="4" fill="#40916c"/>
+          <rect x="41" y="44" width="22" height="4" fill="#40916c"/>
+          <rect x="20" y="36" width="16" height="22" fill="#95d5b2"/>
+          <rect x="68" y="30" width="16" height="28" fill="#74c69d"/>
+          <!-- Seat hemicycle: KMT 11 (blue) vs DPP 10 (green) -->
+          <path d="M134,54 A42,42 0 0,1 176,12 L176,30 A24,24 0 0,0 152,54 Z" fill="#1d4e89"/>
+          <path d="M178,12 A42,42 0 0,1 218,54 L200,54 A24,24 0 0,0 178,30 Z" fill="#16a34a"/>
+          <text x="176" y="51" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8.5" font-weight="800" fill="#12161c">11 · 10</text>
+          <!-- Nuclear cooling tower icon -->
+          <path d="M248,56 L254,30 L270,30 L276,56 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+          <circle cx="262" cy="22" r="4" fill="#f59e0b"/>
+          <text x="262" y="24.5" text-anchor="middle" font-size="6" font-weight="800" fill="#fff">✓</text>
+        </svg>
+        <div class="lead-sub">KMT 11 · DPP 10</div>
+        <div class="lead-title">Final count: KMT keeps Taipei, DPP doubles its map</div>
+        <div class="lead-body">Chiang wins 53.7%, DPP flips Taichung, and the nuclear referendum passes 7,434,677–4,557,768.</div>
+      </div>
+      <div>
+        <div class="why-box"><strong>WHY IT MATTERS:</strong> Nuclear-free policy ends; DPP's best night in a decade</div>
+        <div class="src">CEC · TAIPEI TIMES</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: 5 Illustrated Cards (#4-#8) -->
+  <div class="row5">
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">4. MELBOURNE</span><span class="badge b-confirmed">CONFIRMED</span></div>
+        <div class="mini-tag">ELECTION · LABOR OUT</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#eaf1f8"/>
+          <rect x="24" y="16" width="132" height="18" fill="#f8fafc" stroke="#1d4e89" stroke-width="1"/>
+          <rect x="66" y="8" width="48" height="8" fill="#1d4e89"/>
+          <polygon points="82,8 90,2 98,8" fill="#d97706"/>
+          <line x1="40" y1="16" x2="40" y2="34" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="60" y1="16" x2="60" y2="34" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="120" y1="16" x2="120" y2="34" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="140" y1="16" x2="140" y2="34" stroke="#94a3b8" stroke-width="2"/>
+          <text x="90" y="28" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" font-weight="800" fill="#1d4e89">VICTORIA</text>
+        </svg>
+        <div class="mini-title">Coalition wins Victoria; Wilson, 36, to be premier</div>
+      </div>
+      <div class="src">ABC · AAP</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">5. JERUSALEM</span><span class="badge b-reported">REPORTED</span></div>
+        <div class="mini-tag">POLITICS · ROTATION TALKS</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#fef6e7"/>
+          <!-- Knesset silhouette + rotation arrows -->
+          <rect x="20" y="18" width="54" height="16" fill="#e7d7bd" stroke="#8c510a" stroke-width="1"/>
+          <rect x="16" y="14" width="62" height="4" fill="#b45309"/>
+          <circle cx="126" cy="19" r="11" fill="none" stroke="#1d4e89" stroke-width="2" stroke-dasharray="18 6"/>
+          <polygon points="135,14 139,20 132,20" fill="#1d4e89"/>
+          <text x="126" y="22" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" font-weight="800" fill="#92400e">PM</text>
+        </svg>
+        <div class="mini-title">Netanyahu offers Eisenkot the first turn as PM</div>
+      </div>
+      <div class="src">REUTERS · BBC</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">6. ASADABAD</span><span class="badge b-confirmed">CONFIRMED</span></div>
+        <div class="mini-tag">DISASTER · 10 DEAD · 110 HURT</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#fdf2f2"/>
+          <path d="M0,34 L45,14 L88,34 Z" fill="#d6c7b2"/>
+          <rect x="64" y="18" width="64" height="16" fill="#e5e7eb" stroke="#4b5563" stroke-width="1"/>
+          <polygon points="88,24 96,12 104,24" fill="#dc2626"/>
+          <circle cx="96" cy="12" r="5" fill="#991b1b" opacity="0.6"/>
+          <circle cx="102" cy="8" r="4" fill="#6b7280" opacity="0.5"/>
+        </svg>
+        <div class="mini-title">School blast toll stands at 10 dead, 110 hurt</div>
+      </div>
+      <div class="src">AP · BBC</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">7. MOE BYE</span><span class="badge b-reported">REPORTED</span></div>
+        <div class="mini-tag">WAR · 21 KILLED</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#fef2f2"/>
+          <!-- Wedding tent & airstrike -->
+          <polygon points="35,34 65,18 95,34" fill="#fde68a" stroke="#92400e" stroke-width="1"/>
+          <path d="M126,6 L114,18 L122,18 L112,30" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <circle cx="112" cy="30" r="4" fill="#dc2626" opacity="0.7"/>
+        </svg>
+        <div class="mini-title">Strikes kill 21 at a wedding; 60 dead in three days</div>
+      </div>
+      <div class="src">AFP · BBC</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">8. GAZA CITY</span><span class="badge b-reported">REPORTED</span></div>
+        <div class="mini-tag">WAR · MSF TOLL 17</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#f3f4f6"/>
+          <!-- MSF ambulance & cross -->
+          <rect x="42" y="13" width="48" height="19" rx="2" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+          <circle cx="54" cy="33" r="4" fill="#1f2937"/>
+          <circle cx="78" cy="33" r="4" fill="#1f2937"/>
+          <path d="M62,17 v10 M57,22 h10" stroke="#dc2626" stroke-width="2.4"/>
+          <rect x="114" y="14" width="22" height="18" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+          <path d="M125,18 v10 M120,23 h10" stroke="#dc2626" stroke-width="2"/>
+        </svg>
+        <div class="mini-title">Funerals held for two MSF watchmen killed in Gaza</div>
+      </div>
+      <div class="src">MSF · REUTERS</div>
+    </div>
+  </div>
+
+  <!-- Row 3: 5 Illustrated Cards (#9-#13) -->
+  <div class="row5">
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">9. RIYADH</span><span class="badge b-reported">REPORTED</span></div>
+        <div class="mini-tag">WAR · MISSILES DOWNED</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#0f172a"/>
+          <!-- Kingdom Centre skyline + interception flash -->
+          <rect x="26" y="14" width="12" height="24" fill="#334155"/>
+          <rect x="44" y="8" width="10" height="30" fill="#475569"/>
+          <path d="M84,28 L112,12" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2"/>
+          <path d="M148,8 L116,12" stroke="#ef4444" stroke-width="1.6"/>
+          <circle cx="114" cy="12" r="5" fill="#fde047"/>
+        </svg>
+        <div class="mini-title">Saudi defences stop Houthi missiles over Riyadh</div>
+      </div>
+      <div class="src">REUTERS · AL JAZEERA</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">10. KYIV</span><span class="badge b-official">OFFICIAL</span></div>
+        <div class="mini-tag">WAR · 162 LAUNCHED</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#1e293b"/>
+          <rect x="22" y="20" width="16" height="18" fill="#475569"/>
+          <rect x="44" y="14" width="14" height="24" fill="#334155"/>
+          <!-- Drone silhouettes & searchlight -->
+          <polygon points="88,12 98,8 94,16" fill="#f87171"/>
+          <polygon points="118,16 128,12 124,20" fill="#f87171"/>
+          <polygon points="144,10 154,6 150,14" fill="#f87171"/>
+          <polygon points="58,38 92,4 106,4" fill="#fde047" opacity="0.25"/>
+        </svg>
+        <div class="mini-title">Ukraine counts 162 drones in the night barrage</div>
+        <div style="font-family:Segoe UI,Arial,sans-serif;font-size:7.2px;color:#3a404a;">141 of 162 downed; 10 killed</div>
+      </div>
+      <div class="src">AP · UKRAINE AF</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">11. LOS ANGELES</span><span class="badge b-confirmed">CONFIRMED</span></div>
+        <div class="mini-tag">EARTHQUAKE · M5.0</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#fef2f2"/>
+          <rect x="18" y="16" width="14" height="20" fill="#cbd5e1"/>
+          <rect x="36" y="10" width="12" height="26" fill="#94a3b8"/>
+          <polyline points="62,20 74,20 80,7 88,32 95,11 102,26 108,18 122,18 128,12 135,24 142,20 166,20" fill="none" stroke="#dc2626" stroke-width="2"/>
+        </svg>
+        <div class="mini-title">M5.0 quake rattles Los Angeles, 40 aftershocks</div>
+      </div>
+      <div class="src">USGS · CNN</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">12. BERN</span><span class="badge b-confirmed">CONFIRMED</span></div>
+        <div class="mini-tag">REFERENDUM · 4 QUESTIONS</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#fff1f2"/>
+          <!-- Swiss cross + 4 ballot slips -->
+          <rect x="20" y="7" width="24" height="24" rx="2" fill="#dc2626"/>
+          <path d="M32,12 v14 M25,19 h14" stroke="#ffffff" stroke-width="4"/>
+          <rect x="64" y="9" width="20" height="20" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+          <rect x="90" y="9" width="20" height="20" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+          <rect x="116" y="9" width="20" height="20" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+          <rect x="142" y="9" width="20" height="20" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+          <text x="152" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">✓</text>
+        </svg>
+        <div class="mini-title">Swiss vote on pensions, fireworks &amp; taxes (54.3% ease arms exports)</div>
+      </div>
+      <div class="src">SWI · REUTERS</div>
+    </div>
+
+    <div class="mini-card">
+      <div>
+        <div class="meta-row"><span class="loc">13. TIRANA</span><span class="badge b-reported">REPORTED</span></div>
+        <div class="mini-tag">UNREST · 30 HURT</div>
+        <svg class="mini-scene" viewBox="0 0 180 38">
+          <rect width="180" height="38" fill="#fef3c7"/>
+          <!-- Crowd silhouettes & tear gas cloud -->
+          <circle cx="34" cy="24" r="3.5" fill="#1e293b"/><rect x="30" y="28" width="8" height="10" fill="#1e293b"/>
+          <circle cx="52" cy="23" r="3.5" fill="#334155"/><rect x="48" y="27" width="8" height="11" fill="#334155"/>
+          <circle cx="70" cy="24" r="3.5" fill="#1e293b"/><rect x="66" y="28" width="8" height="10" fill="#1e293b"/>
+          <circle cx="118" cy="18" r="10" fill="#cbd5e1" opacity="0.85"/>
+          <circle cx="134" cy="15" r="12" fill="#94a3b8" opacity="0.75"/>
+          <circle cx="148" cy="20" r="9" fill="#cbd5e1" opacity="0.85"/>
+        </svg>
+        <div class="mini-title">Tear gas at Tirana protest demanding Rama quit</div>
+      </div>
+      <div class="src">REUTERS · AFP</div>
+    </div>
+  </div>
+
+  <!-- Row 4: Card #14 + WHERE IT HAPPENED World Map -->
+  <div class="row4">
+    <div class="card14">
+      <svg class="card14-scene" viewBox="0 0 148 82">
+        <rect width="148" height="82" fill="#ecfccb"/>
+        <!-- Indoor blue-green tennis court -->
+        <polygon points="12,72 34,26 114,26 136,72" fill="#1d4e89" stroke="#ffffff" stroke-width="1.5"/>
+        <line x1="74" y1="26" x2="74" y2="72" stroke="#ffffff" stroke-width="1"/>
+        <line x1="25" y1="46" x2="123" y2="46" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="2,1"/>
+        <!-- Davis Cup Trophy -->
+        <path d="M64,10 h20 v10 a10,10 0 0,1 -20,0 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+        <rect x="71" y="29" width="6" height="6" fill="#b45309"/>
+        <rect x="65" y="35" width="18" height="4" fill="#78350f"/>
+        <circle cx="118" cy="16" r="7" fill="#bef264" stroke="#4d7c0f" stroke-width="1.2"/>
+      </svg>
+      <div class="card14-content">
+        <div class="meta-row"><span class="loc">14. BOLOGNA · TENNIS</span><span class="badge b-confirmed">CONFIRMED</span></div>
+        <div style="font-family:Segoe UI,Arial,sans-serif;font-size:7.5px;font-weight:700;color:#4d7c0f;">FINAL TODAY · 14:00 UTC</div>
+        <div class="card14-title">Spain face Italy in today's Davis Cup final</div>
+        <div class="card14-body">Defending champions Italy meet Spain on indoor hard courts in Bologna for the 2026 title.</div>
+        <div class="src">ATP · DAVIS CUP</div>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <div class="map-hdr">WHERE IT HAPPENED — PINS 1–14</div>
+      <svg class="map-svg" viewBox="0 0 360 110">
+        <!-- Ocean & subtle graticule -->
+        <rect x="0" y="0" width="360" height="110" fill="#dbe4eb"/>
+        <line x1="0" y1="55" x2="360" y2="55" stroke="#c5d2dc" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <line x1="180" y1="0" x2="180" y2="110" stroke="#c5d2dc" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <!-- Continents (#efe7d4) -->
+        <!-- North America -->
+        <path d="M16,16 L88,12 L108,28 L92,48 L72,56 L58,46 L35,44 L20,30 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+        <!-- South America -->
+        <path d="M74,60 L102,60 L118,74 L106,102 L88,106 L78,84 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+        <!-- Europe -->
+        <path d="M148,15 L198,13 L206,34 L182,42 L154,38 L146,26 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+        <!-- Africa -->
+        <path d="M152,44 L194,44 L212,64 L196,96 L172,98 L158,72 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+        <!-- Asia -->
+        <path d="M200,14 L318,16 L328,44 L296,64 L256,64 L228,54 L204,42 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+        <!-- SE Asia / Indonesia -->
+        <path d="M268,66 L296,66 L302,76 L274,76 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+        <!-- Australia / Oceania -->
+        <path d="M286,80 L330,78 L334,100 L292,102 Z" fill="#efe7d4" stroke="#b8b09c" stroke-width="0.7"/>
+
+        <!-- 14 Crisp Numbered Pins -->
+        <!-- 11 Los Angeles -->
+        <circle cx="42" cy="40" r="6" fill="#1d4e89" stroke="#fff" stroke-width="0.8"/><text x="42" y="42.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">11</text>
+        <!-- 1 Madrid -->
+        <circle cx="151" cy="34" r="6" fill="#1d4e89" stroke="#fff" stroke-width="0.8"/><text x="151" y="36.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">1</text>
+        <!-- 12 Bern -->
+        <circle cx="166" cy="23" r="6" fill="#1d4e89" stroke="#fff" stroke-width="0.8"/><text x="166" y="25.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">12</text>
+        <!-- 14 Bologna -->
+        <circle cx="174" cy="34" r="6" fill="#4d7c0f" stroke="#fff" stroke-width="0.8"/><text x="174" y="36.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">14</text>
+        <!-- 13 Tirana -->
+        <circle cx="188" cy="36" r="6" fill="#1d4e89" stroke="#fff" stroke-width="0.8"/><text x="188" y="38.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">13</text>
+        <!-- 10 Kyiv -->
+        <circle cx="198" cy="21" r="6" fill="#1d4e89" stroke="#fff" stroke-width="0.8"/><text x="198" y="23.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">10</text>
+        <!-- 5 Jerusalem -->
+        <circle cx="204" cy="45" r="6" fill="#b23a2b" stroke="#fff" stroke-width="0.8"/><text x="204" y="47.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">5</text>
+        <!-- 8 Gaza -->
+        <circle cx="191" cy="49" r="6" fill="#b23a2b" stroke="#fff" stroke-width="0.8"/><text x="191" y="51.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">8</text>
+        <!-- 9 Riyadh -->
+        <circle cx="212" cy="57" r="6" fill="#b23a2b" stroke="#fff" stroke-width="0.8"/><text x="212" y="59.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">9</text>
+        <!-- 2 Hormuz -->
+        <circle cx="226" cy="50" r="6" fill="#b23a2b" stroke="#fff" stroke-width="0.8"/><text x="226" y="52.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">2</text>
+        <!-- 6 Asadabad -->
+        <circle cx="246" cy="42" r="6" fill="#8c510a" stroke="#fff" stroke-width="0.8"/><text x="246" y="44.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">6</text>
+        <!-- 7 Moe Bye -->
+        <circle cx="274" cy="57" r="6" fill="#6a3d9a" stroke="#fff" stroke-width="0.8"/><text x="274" y="59.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">7</text>
+        <!-- 3 Taipei -->
+        <circle cx="306" cy="46" r="6" fill="#2c6e49" stroke="#fff" stroke-width="0.8"/><text x="306" y="48.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">3</text>
+        <!-- 4 Melbourne -->
+        <circle cx="318" cy="94" r="6" fill="#475569" stroke="#fff" stroke-width="0.8"/><text x="318" y="96.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">4</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Bottom 3-Column Digest (15-39) -->
+  <div class="digest-wrap">
+    <div class="digest-hdr">
+      <span>MORE FROM SUNDAY 29 NOVEMBER · STORIES 15–39</span>
+      <span>SPORT · CYBER · WEATHER · SPACE · ECONOMY · DIPLOMACY</span>
+    </div>
+    <div class="digest">
+    <div class="digest-col">
+      <div class="d-item"><span class="d-num">15.</span> <span class="d-loc">LUSAIL · F1:</span> Antonelli wins chaotic Qatar GP ahead of Russell in Mercedes 1–2.</div>
+      <div class="d-item"><span class="d-num">16.</span> <span class="d-loc">LONDON · FOOTBALL:</span> Arsenal 2–2 Man City; Timber scores late equalizer.</div>
+      <div class="d-item"><span class="d-num">17.</span> <span class="d-loc">BRENTFORD · FOOTBALL:</span> Brentford thrash Man Utd 4–0 in Sunday fixture.</div>
+      <div class="d-item"><span class="d-num">18.</span> <span class="d-loc">LONDON · CYBER:</span> Whitehall hit by coordinated cyberattack on departmental portals.</div>
+      <div class="d-item"><span class="d-num">19.</span> <span class="d-loc">KRASNODAR · WAR:</span> Drone strike sparks fire at Krasnodar oil refinery.</div>
+      <div class="d-item"><span class="d-num">20.</span> <span class="d-loc">EL HIERRO · MIGRATION:</span> 148 migrants rescued from wooden boat off Canary Islands.</div>
+      <div class="d-item"><span class="d-num">21.</span> <span class="d-loc">PRAGUE · CHESS:</span> Gukesh–Sindarov draw 2–2 in Sunday rapid tiebreak.</div>
+      <div class="d-item"><span class="d-num">22.</span> <span class="d-loc">ROME · VATICAN:</span> Pope leads Sunday Angelus urging Hormuz de-escalation.</div>
+      <div class="d-item"><span class="d-num">23.</span> <span class="d-loc">TEL AVIV · WAR:</span> IDF intercepts northern rocket salvo; sirens across Galilee.</div>
+    </div>
+    <div class="digest-col">
+      <div class="d-item"><span class="d-num">24.</span> <span class="d-loc">BEIRUT · DIPLOMACY:</span> Lebanon cabinet meets on southern ceasefire monitoring.</div>
+      <div class="d-item"><span class="d-num">25.</span> <span class="d-loc">NEW DELHI · POLITICS:</span> Modi highlights solar &amp; youth skilling in Mann Ki Baat.</div>
+      <div class="d-item"><span class="d-num">26.</span> <span class="d-loc">KARACHI · DISASTER:</span> Four-storey building collapses in Lyari; rescue underway.</div>
+      <div class="d-item"><span class="d-num">27.</span> <span class="d-loc">DHAKA · ECONOMY:</span> Bangladesh central bank holds policy rate steady in Sunday review.</div>
+      <div class="d-item"><span class="d-num">28.</span> <span class="d-loc">JIUQUAN · SPACE:</span> China completes Shenzhou-23 return prep ahead of landing window.</div>
+      <div class="d-item"><span class="d-num">29.</span> <span class="d-loc">CHICAGO · WEATHER:</span> Post-Thanksgiving storm causes 180K power outages &amp; flight delays.</div>
+      <div class="d-item"><span class="d-num">30.</span> <span class="d-loc">SYDNEY · WEATHER:</span> Severe coastal storm lashes NSW with flash flood warnings.</div>
+      <div class="d-item"><span class="d-num">31.</span> <span class="d-loc">WELLINGTON · POLITICS:</span> NZ coalition unveils Sunday infrastructure fast-track list.</div>
+    </div>
+    <div class="digest-col">
+      <div class="d-item"><span class="d-num">32.</span> <span class="d-loc">NAIROBI · WEATHER:</span> Heavy rains trigger flash floods in Nairobi settlements.</div>
+      <div class="d-item"><span class="d-num">33.</span> <span class="d-loc">QUITO · POLLS/FLOODS:</span> El Niño floods disrupt local polls in coastal Ecuador.</div>
+      <div class="d-item"><span class="d-num">34.</span> <span class="d-loc">BRASÍLIA · ECONOMY:</span> Brazil central bank flags inflation watch in Sunday note.</div>
+      <div class="d-item"><span class="d-num">35.</span> <span class="d-loc">BUENOS AIRES · POLITICS:</span> Argentine unions rally over Sunday pension-reform talks.</div>
+      <div class="d-item"><span class="d-num">36.</span> <span class="d-loc">MEXICO CITY · SECURITY:</span> Federal forces seize fentanyl lab in Sinaloa Sunday raid.</div>
+      <div class="d-item"><span class="d-num">37.</span> <span class="d-loc">BOGOTÁ · PEACE:</span> Government and ELN envoys resume Sunday ceasefire talks.</div>
+      <div class="d-item"><span class="d-num">38.</span> <span class="d-loc">SANTIAGO · MINING:</span> Codelco reports temporary copper smelter pause for maintenance.</div>
+      <div class="d-item"><span class="d-num">39.</span> <span class="d-loc">LIMA · TRANSPORT:</span> Peru reopens Central Highway after Andean landslide clearance.</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="date-check">
+      <span class="dc-badge">DATE CHECK</span>
+      <span>Excluded off-day items: Thu/Fri Hormuz, Benghazi, US Air Force breach, Kenya cult verdict, Myanmar genocide ruling. Spain final tally, Davis Cup &amp; Qatar GP outcomes reflect Sunday 29 Nov UTC timing.</span>
+    </div>
+    <div class="how-sure">
+      <span class="hs-lbl">HOW SURE:</span>
+      <span class="badge b-confirmed">CONFIRMED</span>
+      <span class="badge b-official">OFFICIAL</span>
+      <span class="badge b-reported">REPORTED</span>
+      <span class="badge b-claim">CLAIM</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
