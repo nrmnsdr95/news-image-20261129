@@ -8,7 +8,7 @@ Entry for the [news-image-20261129](https://make.fun/bounty/news-image-20261129)
 
 ## Overview
 
-A `1024x1024` editorial broadsheet summarizing **39 dated stories** across **9 regions** and **14 fields**, all strictly verified from **Sunday 29 November 2026** (UTC).
+A `1024x1024` editorial broadsheet summarizing **44 verified stories** across **13 regions** with **13 drawn SVG scenes** and a hero Spanish election hemicycle & stacked seat chart, all strictly verified from **Sunday 29 November 2026** (UTC).
 
 ## Files
 
